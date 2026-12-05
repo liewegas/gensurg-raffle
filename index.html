@@ -117,7 +117,7 @@ function card(p,kind,idx){
  var key=kind+idx, n=alloc[p.title]||0, left=TOTAL-used();
  var extra=kind==="e"
   ?(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')
-  :(p.link?'<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener">See the item ↗</a>':'');
+  :(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')+(p.link?'<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener">See the item ↗</a>':'');
  return '<article class="jar'+(n?' on':'')+'">'+
   '<button class="vis" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(left?'':' disabled')+'>'+jarSvg(n)+'</button>'+
   '<h3>'+esc(p.title)+'</h3>'+extra+
