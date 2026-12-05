@@ -16,6 +16,7 @@ h1{font-size:clamp(30px,5vw,50px)}h2{font-size:24px;margin-bottom:4px}
 .top{background:var(--top);color:var(--ink);border-bottom:1px solid var(--line)}
 .top h1{color:var(--red)}
 .top p{max-width:62ch;margin:10px 0 0;color:#4a4350}
+.top .rules{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-block;margin-top:14px}
 .strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tk{width:50px;height:30px;border-radius:5px;background:var(--gold);display:grid;place-items:center;color:#5a3a00;font-weight:800;font-size:13px;transition:transform .2s,opacity .2s;
  -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
@@ -52,6 +53,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 <header class="band top"><div class="wrap">
  <h1>General Surgery Holiday Raffle</h1>
  <p>You have 10 raffle tickets. Put them in the jars for the experiences and items you'd most like to win: all in one jar, or spread around. More tickets in a jar means better odds. You can come back and resubmit; only your latest entry counts.</p>
+ <p class="rules"><b>Deadline: midnight, Friday, December 11.</b> You can only win once, and everyone gets either a raffle prize or a gift card.</p>
  <div class="strip" id="strip" aria-label="Your tickets"></div>
 </div></header>
 
