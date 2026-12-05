@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Surgery Holiday Raffle</title>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf7f2;--ink:#2b2530;--mute:#6f6874;--line:#e8e1da;--card:#ffffff;--red:#a8324a;--gold:#f4b63f;--gold2:#c98a1e;--glass:#e6f1f3;--ok:#2f7a4a;--top:#f4e4e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Chivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:100px}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:24px;margin-bottom:4px}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--top);color:var(--ink);border-bottom:1px solid var(--line)}
+.top h1{color:var(--red)}
+.top p{max-width:62ch;margin:10px 0 0;color:#4a4350}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tk{width:50px;height:30px;border-radius:5px;background:var(--gold);display:grid;place-items:center;color:#5a3a00;font-weight:800;font-size:13px;transition:transform .2s,opacity .2s;
+ -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 5px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk.used{opacity:.3;filter:grayscale(1);transform:translateY(4px)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input{width:100%;max-width:420px;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.sub{color:var(--mute);margin:0 0 16px}
+.jars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.jar{box-shadow:0 1px 3px rgba(60,40,30,.06);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.jar.on{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(244,182,63,.45)}
+.vis{background:none;border:0;padding:0;cursor:pointer;width:130px;height:150px;color:var(--ink)}
+.vis:disabled{cursor:default}
+.jar svg{width:100%;height:100%;display:block}
+.jar h3{font-size:17px;margin:8px 0 2px;font-weight:800}
+.desc{color:var(--mute);font-size:14px;margin:0 0 10px}
+.link{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 10px;display:inline-block}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:auto}
+.ctl output{font-weight:800;font-size:22px;min-width:2ch}
+.b{font:inherit;font-weight:600;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.b:disabled{opacity:.4;cursor:default}
+.b.pri{background:var(--red);border-color:var(--red);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.msg{flex:1;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+.state{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+@media(max-width:520px){.bar .msg{flex-basis:100%}.bar .b{flex:1}}
+@media(prefers-reduced-motion:reduce){.tk{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <h1>General Surgery Holiday Raffle</h1>
+ <p>You have 10 raffle tickets. Put them in the jars for the experiences and items you'd most like to win: all in one jar, or spread around. More tickets in a jar means better odds. You can come back and resubmit; only your latest entry counts.</p>
+ <div class="strip" id="strip" aria-label="Your tickets"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+ <label for="em">Your work email</label>
+ <input id="em" type="email" autocomplete="email" placeholder="you@company.com">
+ <p class="hint">This is how we know it's you. Use the same email if you change your picks later.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Experiences</h2><p class="sub">Generously donated. Thank you, donors!</p>
+ <div id="exp" class="jars"><div class="state">Loading…</div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Items</h2><p class="sub">Tap "See the item" to check it out.</p>
+ <div id="itm" class="jars"><div class="state">Loading…</div></div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+ <span class="msg" id="msg">0 of 10 tickets placed</span>
+ <button class="b" id="reset">Start over</button>
+ <button class="b pri" id="submit" disabled>Submit my tickets</button>
+</div></div>
+
+<script>
+// Adapter: same google.script.run API as in Apps Script, backed by the web app's JSON endpoints.
+(function(){
+ var API="https://script.google.com/macros/s/AKfycbwjFNt-JuibMDHAwIVaEat_ce0cjHZiYUlcnNO7zBajbfGxB-avK0wAODCJKwjAZSWg/exec";
+ function runner(){
+  var ok=function(){},fail=function(){},r={};
+  r.withSuccessHandler=function(f){ok=f;return r};
+  r.withFailureHandler=function(f){fail=f;return r};
+  r.getPrizes=function(){fetch(API+"?action=prizes",{credentials:"omit"}).then(function(x){return x.json()}).then(ok)
+   .catch(function(){fail({message:"Couldn't load the gifts. Reload the page."})})};
+  r.submitEntry=function(email,alloc){fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify({action:"submit",email:email,alloc:alloc})}).then(function(x){return x.json()})
+   .then(function(d){if(d&&d.error)fail({message:d.error});else ok(d)})
+   .catch(function(){fail({message:"Couldn't save. Please try again."})})};
+  return r}
+ window.google={script:{}};Object.defineProperty(window.google.script,"run",{get:runner});
+})();
+</script>
+<script>
+(function(){
+var TOTAL=10, P={experiences:[],items:[]}, alloc={}, busy=false, loaded=false, lastOk=null;
+var $=function(s){return document.querySelector(s)};
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function used(){var s=0;for(var k in alloc)s+=alloc[k];return s}
+
+function jarSvg(n){
+ var t="";
+ for(var i=0;i<n;i++){var r=Math.floor(i/3),c=i%3,x=34+c*18+(r%2?6:0),y=128-r*16,rot=((i*37)%24)-12;
+  t+='<rect x="'+x+'" y="'+y+'" width="22" height="12" rx="2" fill="'+(i%2?'#f4b63f':'#e7a22a')+'" stroke="#a86c0a" stroke-width=".8" transform="rotate('+rot+' '+(x+11)+' '+(y+6)+')"/>'}
+ return '<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="60" cy="152" rx="44" ry="5" fill="currentColor" opacity=".08"/>'+
+  '<rect x="30" y="8" width="60" height="16" rx="4" fill="#9e1b32"/><rect x="30" y="8" width="60" height="5" rx="2" fill="#c43a52"/>'+
+  '<path d="M34 24h52v8c10 4 16 12 16 24v82c0 8-6 14-14 14H32c-8 0-14-6-14-14V56c0-12 6-20 16-24z" fill="var(--glass)" fill-opacity=".6" stroke="var(--mute)" stroke-width="1.5"/>'+
+  t+'<path d="M28 60v70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>'}
+
+function card(p,kind,idx){
+ var key=kind+idx, n=alloc[p.title]||0, left=TOTAL-used();
+ var extra=kind==="e"
+  ?(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')
+  :(p.link?'<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener">See the item ↗</a>':'');
+ return '<article class="jar'+(n?' on':'')+'">'+
+  '<button class="vis" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(left?'':' disabled')+'>'+jarSvg(n)+'</button>'+
+  '<h3>'+esc(p.title)+'</h3>'+extra+
+  '<div class="ctl"><button class="b" data-sub="'+key+'" aria-label="Remove a ticket from '+esc(p.title)+'"'+(n?'':' disabled')+'>−</button>'+
+  '<output aria-live="polite">'+n+'</output>'+
+  '<button class="b" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(left?'':' disabled')+'>+</button></div></article>'}
+
+function titleFor(key){var list=key[0]==="e"?P.experiences:P.items;return list[+key.slice(1)].title}
+
+function render(){
+ var u=used(),s="";for(var i=0;i<TOTAL;i++)s+='<span class="tk'+(i<u?' used':'')+'">'+(i+1)+'</span>';$("#strip").innerHTML=s;
+ if(loaded){
+  $("#exp").innerHTML=P.experiences.length?P.experiences.map(function(p,i){return card(p,"e",i)}).join(""):'<div class="state">No experiences listed yet.</div>';
+  $("#itm").innerHTML=P.items.length?P.items.map(function(p,i){return card(p,"i",i)}).join(""):'<div class="state">No items listed yet.</div>';
+ }
+ setMsg();
+}
+function setMsg(text,cls){
+ var u=used(),m=$("#msg");m.className="msg"+(cls?" "+cls:"");
+ m.textContent=text||(u===TOTAL?"All 10 placed. Ready to submit!":u+" of "+TOTAL+" tickets placed");
+ $("#submit").disabled=busy||!loaded||u!==TOTAL;
+}
+
+document.addEventListener("click",function(e){
+ var a=e.target.closest("[data-add]"),r=e.target.closest("[data-sub]");
+ if(a&&used()<TOTAL){var t=titleFor(a.dataset.add);alloc[t]=(alloc[t]||0)+1;render()}
+ if(r){var t2=titleFor(r.dataset.sub);if(alloc[t2]>0){alloc[t2]--;if(!alloc[t2])delete alloc[t2];render()}}
+});
+$("#reset").addEventListener("click",function(){alloc={};render()});
+
+$("#submit").addEventListener("click",function(){
+ var email=$("#em").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg("Enter your work email first.","err");$("#em").focus();return}
+ busy=true;setMsg("Saving…");
+ google.script.run
+  .withSuccessHandler(function(res){busy=false;lastOk=res.at;setMsg("You're in! Saved "+res.at+". Change your picks and submit again anytime.","ok")})
+  .withFailureHandler(function(err){busy=false;setMsg((err&&err.message)||"Couldn't save. Please try again.","err")})
+  .submitEntry(email,alloc);
+});
+
+try{var saved=localStorage.getItem("raffleEmail");if(saved)$("#em").value=saved}catch(e){}
+$("#em").addEventListener("change",function(){try{localStorage.setItem("raffleEmail",$("#em").value.trim())}catch(e){}});
+
+render();
+google.script.run
+ .withSuccessHandler(function(p){P=p;TOTAL=p.tickets||10;loaded=true;
+  if(p.domains&&p.domains.length)$("#em").placeholder="you@"+p.domains[0];
+  render()})
+ .withFailureHandler(function(){$("#exp").innerHTML=$("#itm").innerHTML='<div class="state">Couldn\'t load the gifts. Reload the page.</div>'})
+ .getPrizes();
+})();
+</script>
+</body>
+</html>
