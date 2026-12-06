@@ -115,8 +115,11 @@ function used(){var s=0;for(var k in alloc)s+=alloc[k];return s}
 
 function jarSvg(n){
  var t="";
- for(var i=0;i<n;i++){var r=Math.floor(i/3),c=i%3,x=34+c*18+(r%2?6:0),y=128-r*16,rot=((i*37)%24)-12;
-  t+='<rect x="'+x+'" y="'+y+'" width="22" height="12" rx="2" fill="'+(i%2?'#f4b63f':'#e7a22a')+'" stroke="#a86c0a" stroke-width=".8" transform="rotate('+rot+' '+(x+11)+' '+(y+6)+')"/>'}
+ var ROT=[-7,6,-4],DX=[-4,5,-2];
+ for(var i=0;i<Math.min(n,3);i++){var w=48,h=24,x=36+DX[i],y=120-i*27,cx=x+w/2,cy=y+h/2;
+  t+='<g transform="rotate('+ROT[i]+' '+cx+' '+cy+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(i%2?'#f4b63f':'#e7a22a')+'" stroke="#a86c0a" stroke-width="1"/>'+
+   '<line x1="'+(x+12)+'" y1="'+(y+3)+'" x2="'+(x+12)+'" y2="'+(y+h-3)+'" stroke="#a86c0a" stroke-width="1" stroke-dasharray="2 2"/>'+
+   '<circle cx="'+(x+30)+'" cy="'+cy+'" r="4" fill="none" stroke="#a86c0a" stroke-width="1"/></g>'}
  return '<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="60" cy="152" rx="44" ry="5" fill="currentColor" opacity=".08"/>'+
   '<rect x="30" y="8" width="60" height="16" rx="4" fill="#9e1b32"/><rect x="30" y="8" width="60" height="5" rx="2" fill="#c43a52"/>'+
   '<path d="M34 24h52v8c10 4 16 12 16 24v82c0 8-6 14-14 14H32c-8 0-14-6-14-14V56c0-12 6-20 16-24z" fill="var(--glass)" fill-opacity=".6" stroke="var(--mute)" stroke-width="1.5"/>'+
