@@ -44,6 +44,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
 .bar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .msg{flex:1;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+.cap{font-size:13px;font-weight:600;color:#9a6208;margin:8px 0 0}
+.donors{background:var(--top);border-top:1px solid var(--line);text-align:center}.donors p{max-width:820px;margin:8px auto 0;line-height:1.8;color:#4a4350}
 .state{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
 @media(max-width:520px){.bar .msg{flex-basis:100%}.bar .b{flex:1}}
 @media(prefers-reduced-motion:reduce){.tk{transition:none}}
@@ -52,7 +54,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 <body>
 <header class="band top"><div class="wrap">
  <h1>General Surgery Holiday Raffle</h1>
- <p>You have 10 raffle tickets. Put them in the jars for the experiences and items you'd most like to win: all in one jar, or spread around. More tickets in a jar means better odds. You can only win once, and everyone gets either a raffle prize or a gift card. You can come back and resubmit; only your latest entry counts.</p>
+ <p>The general surgery faculty would like to thank you for all that you do every day for our patients and for each other. We appreciate you!! To say thanks, faculty donated experiences and gifts for this year's raffle.</p>
+ <p><b>How it works:</b> You have 10 tickets. Put them in the jars for the prizes you'd most like to win, up to 3 tickets per jar. More tickets in a jar means better odds. You can only win once, and everyone gets something, either a raffle prize or a gift card. If you change your mind, come back and resubmit; we'll use your latest entry.</p>
+ <p>Happy holidays!</p>
  <p class="rules"><b>Deadline: midnight, Friday, December 11.</b></p>
  <div class="strip" id="strip" aria-label="Your tickets"></div>
 </div></header>
@@ -72,6 +76,11 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
  <h2>Items</h2><p class="sub">Tap "See the item" to check it out.</p>
  <div id="itm" class="jars"><div class="state">Loading…</div></div>
 </div></section>
+
+<footer class="band donors"><div class="wrap">
+ <h2>Thank you to our faculty donors!</h2>
+ <p>Dan Abbott, Katherine Bakke, Julia Berian, Adam Brinkman, Milos Buhavac, Rebecca Busch, Evie Carchman, Alex Chiu, Chey Collura, Ana De Roo, Lee Faucher, Ken Foster, Luke Funk, Angela Gibson, Dave Harris, Dana Hayden, Chuck Heise, Hee Soo Jung, Sarah Jung, Ryan Juza, Elise Lawson, Hau Le, Chuck Leys, Anne Lidor, Kristin Long, Rebecca Minter, Toria Rendell, Cristina Sanger, Dave Schneider, Amber Shada, Becky Sippel, Sarah Tracy, Patrick Varley, Sharon Weber, Nikki Werner, Lee Wilke, Ashley Woodfin, Nabeel Zafar</p>
+</div></footer>
 
 <div class="bar"><div class="wrap">
  <span class="msg" id="msg">0 of 10 tickets placed</span>
@@ -99,7 +108,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 </script>
 <script>
 (function(){
-var TOTAL=10, P={experiences:[],items:[]}, alloc={}, busy=false, loaded=false, lastOk=null;
+var TOTAL=10, MAXJAR=3, P={experiences:[],items:[]}, alloc={}, busy=false, loaded=false, lastOk=null;
 var $=function(s){return document.querySelector(s)};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function used(){var s=0;for(var k in alloc)s+=alloc[k];return s}
@@ -114,16 +123,16 @@ function jarSvg(n){
   t+'<path d="M28 60v70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>'}
 
 function card(p,kind,idx){
- var key=kind+idx, n=alloc[p.title]||0, left=TOTAL-used();
+ var key=kind+idx, n=alloc[p.title]||0, left=TOTAL-used(), can=left>0&&n<MAXJAR;
  var extra=kind==="e"
   ?(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')
   :(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')+(p.link?'<a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener">See the item ↗</a>':'');
  return '<article class="jar'+(n?' on':'')+'">'+
-  '<button class="vis" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(left?'':' disabled')+'>'+jarSvg(n)+'</button>'+
+  '<button class="vis" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(can?'':' disabled')+'>'+jarSvg(n)+'</button>'+
   '<h3>'+esc(p.title)+'</h3>'+extra+
   '<div class="ctl"><button class="b" data-sub="'+key+'" aria-label="Remove a ticket from '+esc(p.title)+'"'+(n?'':' disabled')+'>−</button>'+
   '<output aria-live="polite">'+n+'</output>'+
-  '<button class="b" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(left?'':' disabled')+'>+</button></div></article>'}
+  '<button class="b" data-add="'+key+'" aria-label="Add a ticket to '+esc(p.title)+'"'+(can?'':' disabled')+'>+</button></div>'+(n>=MAXJAR?'<p class="cap">3 tickets max per jar</p>':'')+'</article>'}
 
 function titleFor(key){var list=key[0]==="e"?P.experiences:P.items;return list[+key.slice(1)].title}
 
@@ -143,7 +152,7 @@ function setMsg(text,cls){
 
 document.addEventListener("click",function(e){
  var a=e.target.closest("[data-add]"),r=e.target.closest("[data-sub]");
- if(a&&used()<TOTAL){var t=titleFor(a.dataset.add);alloc[t]=(alloc[t]||0)+1;render()}
+ if(a&&used()<TOTAL){var t=titleFor(a.dataset.add);if((alloc[t]||0)<MAXJAR){alloc[t]=(alloc[t]||0)+1;render()}}
  if(r){var t2=titleFor(r.dataset.sub);if(alloc[t2]>0){alloc[t2]--;if(!alloc[t2])delete alloc[t2];render()}}
 });
 $("#reset").addEventListener("click",function(){alloc={};render()});
@@ -163,7 +172,7 @@ $("#em").addEventListener("change",function(){try{localStorage.setItem("raffleEm
 
 render();
 google.script.run
- .withSuccessHandler(function(p){P=p;TOTAL=p.tickets||10;loaded=true;
+ .withSuccessHandler(function(p){P=p;TOTAL=p.tickets||10;MAXJAR=p.maxPerJar||3;loaded=true;
   if(p.domains&&p.domains.length)$("#em").placeholder="you@"+p.domains[0];
   render()})
  .withFailureHandler(function(){$("#exp").innerHTML=$("#itm").innerHTML='<div class="state">Couldn\'t load the gifts. Reload the page.</div>'})
