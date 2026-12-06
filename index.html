@@ -149,9 +149,11 @@ function render(){
 }
 function setMsg(text,cls){
  var u=used(),m=$("#msg");m.className="msg"+(cls?" "+cls:"");
- m.textContent=text||(u===TOTAL?"All 10 placed. Ready to submit!":u+" of "+TOTAL+" tickets placed");
- $("#submit").disabled=busy||!loaded||u!==TOTAL;
+ var eok=emailOk();
+ m.textContent=text||(u===TOTAL?(eok?"All 10 placed. Ready to submit!":"All 10 placed. Enter your work email to submit."):u+" of "+TOTAL+" tickets placed");
+ $("#submit").disabled=busy||!loaded||u!==TOTAL||!eok;
 }
+function emailOk(){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#em").value.trim())}
 
 document.addEventListener("click",function(e){
  var a=e.target.closest("[data-add]"),r=e.target.closest("[data-sub]");
@@ -171,6 +173,7 @@ $("#submit").addEventListener("click",function(){
 });
 
 try{var saved=localStorage.getItem("raffleEmail");if(saved)$("#em").value=saved}catch(e){}
+$("#em").addEventListener("input",function(){if(!busy)setMsg()});
 $("#em").addEventListener("change",function(){try{localStorage.setItem("raffleEmail",$("#em").value.trim())}catch(e){}});
 
 render();
